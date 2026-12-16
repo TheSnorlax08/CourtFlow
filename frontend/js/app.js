@@ -1,4 +1,7 @@
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = window.location.hostname === "127.0.0.1" ||
+                     window.location.hostname === "localhost"
+    ? "http://127.0.0.1:8000"
+    : "YOUR_BACKEND_VERCEL_URL";
 
 const token = sessionStorage.getItem("access_token");
 
