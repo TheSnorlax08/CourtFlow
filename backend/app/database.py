@@ -21,8 +21,14 @@ DATABASE_URL = URL.create(
 # Database engine
 engine = create_engine(
     DATABASE_URL,
-    echo=True,
-    pool_pre_ping=True
+    echo=False,
+    pool_pre_ping=True,
+    connect_args={
+        "ssl": {
+            "ssl_verify_cert": True,
+            "ssl_verify_identity": True
+        }
+    }
 )
 
 # Session configuration

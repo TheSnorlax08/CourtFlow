@@ -1,13 +1,11 @@
 from fastapi import FastAPI
-from sqlalchemy import text
-from app.database import engine
+from sqlalchemy import text, inspect
 from sqlalchemy.orm import Session
-from app.database import SessionLocal
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.database import engine, SessionLocal, Base
 from app.models.user import User
 from app.models import *
-from app.database import Base
-from sqlalchemy import inspect
-from app.database import engine, Base
 import app.models
 
 from app.routers.auth import router as auth_router
@@ -21,14 +19,11 @@ from app.routers.case_parties import router as case_parties_router
 from app.routers.case_lawyers import router as case_lawyers_router
 from app.routers.case_assignments import router as case_assignments_router
 from app.routers.case_status import router as case_status_router
-
 from app.routers.documents import router as documents_router
 from app.routers.court_orders import router as court_orders_router
 from app.routers.case_registration import router as case_registration_router
-from fastapi.middleware.cors import CORSMiddleware
 from app.routers import master_data
 from app.routers.reports import router as reports_router
-
 
 
 
