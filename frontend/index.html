@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CourtFlow | Court Management System</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <!-- BRAND -->
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="bi bi-bank"></i>
+                </div>
+
+                <div>
+                    <h5>CourtFlow</h5>
+                    <span>COURT MANAGEMENT</span>
+                </div>
+            </div>
+
+            <!-- USER PROFILE -->
+            <div class="profile-section">
+                <div class="profile-avatar">A</div>
+                <h6 id="userName">Administrator</h6>
+                <span>System Administrator</span>
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav class="sidebar-nav">
+
+                <p class="menu-label">WORKSPACE</p>
+
+                <a href="index.html"
+                   class="nav-link active"
+                   data-page="dashboard">
+                    <i class="bi bi-grid"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="cases.html"
+                   class="nav-link"
+                   data-page="cases">
+                    <i class="bi bi-folder2-open"></i>
+                    <span>All Cases</span>
+                </a>
+
+                <a href="register-case.html"
+                   class="nav-link"
+                   data-page="register-case">
+                    <i class="bi bi-plus-square"></i>
+                    <span>Register Case</span>
+                </a>
+
+
+                <p class="menu-label">PEOPLE</p>
+
+                <a href="judges.html"
+                   class="nav-link"
+                   data-page="judges">
+                    <i class="bi bi-person-badge"></i>
+                    <span>Judges</span>
+                </a>
+
+                <a href="lawyers.html"
+                   class="nav-link"
+                   data-page="lawyers">
+                    <i class="bi bi-briefcase"></i>
+                    <span>Lawyers</span>
+                </a>
+
+                <a href="parties.html"
+                   class="nav-link"
+                   data-page="parties">
+                    <i class="bi bi-people"></i>
+                    <span>Parties</span>
+                </a>
+
+                <a href="users.html"
+                   class="nav-link"
+                   data-page="users">
+                    <i class="bi bi-person-gear"></i>
+                    <span>User Management</span>
+                </a>
+
+
+                <p class="menu-label">RECORDS</p>
+
+                <a href="hearings.html"
+                   class="nav-link"
+                   data-page="hearings">
+                    <i class="bi bi-calendar-event"></i>
+                    <span>Hearings</span>
+                </a>
+
+                <a href="documents.html"
+                   class="nav-link"
+                   data-page="documents">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <span>Documents</span>
+                </a>
+
+                <a href="court-orders.html"
+                   class="nav-link"
+                   data-page="orders">
+                    <i class="bi bi-journal-check"></i>
+                    <span>Court Orders</span>
+                </a>
+
+                <a href="reports.html"
+                   class="nav-link"
+                   data-page="reports">
+                    <i class="bi bi-bar-chart"></i>
+                    <span>Reports</span>
+                </a>
+
+            </nav>
+
+
+            <!-- SIDEBAR BOTTOM -->
+            <div class="sidebar-bottom">
+
+                <a href="#"
+                   class="nav-link"
+                   data-page="settings">
+                    <i class="bi bi-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <a href="#"
+                   class="nav-link logout"
+                   id="logoutButton">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <div>
+                        <h5>Dashboard</h5>
+                        <p>Welcome back, Administrator</p>
+                    </div>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="icon-button"
+                            aria-label="Notifications">
+                        <i class="bi bi-bell"></i>
+                    </button>
+
+                    <div class="topbar-date">
+                        <i class="bi bi-calendar3"></i>
+                        <span id="currentDate"></span>
+                    </div>
+
+                    <div class="topbar-avatar">A</div>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD CONTENT -->
+            <section class="dashboard-content">
+
+                <!-- PAGE HEADING -->
+                <div class="page-heading">
+
+                    <div>
+                        <h3>Overview</h3>
+                        <p>Monitor court activities and case records.</p>
+                    </div>
+
+                    <a href="register-case.html"
+                       class="primary-button">
+                        <i class="bi bi-plus-lg"></i>
+                        Register New Case
+                    </a>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <!-- TOTAL CASES -->
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Total Cases</span>
+                            <i class="bi bi-folder2"></i>
+                        </div>
+
+                        <h2 id="totalCases">—</h2>
+                        <p>Registered case records</p>
+
+                    </div>
+
+
+                    <!-- PENDING CASES -->
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Pending Cases</span>
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+
+                        <h2 id="pendingCases">—</h2>
+                        <p>Cases awaiting resolution</p>
+
+                    </div>
+
+
+                    <!-- UPCOMING HEARINGS -->
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Upcoming Hearings</span>
+                            <i class="bi bi-calendar-event"></i>
+                        </div>
+
+                        <h2 id="upcomingHearings">—</h2>
+                        <p>Scheduled hearings</p>
+
+                    </div>
+
+
+                    <!-- DISPOSED CASES -->
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Disposed Cases</span>
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+
+                        <h2 id="disposedCases">—</h2>
+                        <p>Completed case records</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD TABLES -->
+                <div class="dashboard-grid">
+
+                    <!-- RECENT CASES -->
+                    <div class="content-card cases-card">
+
+                        <div class="card-heading">
+
+                            <div>
+                                <h5>Recent Cases</h5>
+                                <p>Recently registered court cases</p>
+                            </div>
+
+                            <a href="cases.html">
+                                View all
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+
+                        <div class="table-responsive">
+
+                            <table class="table align-middle">
+
+                                <thead>
+                                    <tr>
+                                        <th>Case Number</th>
+                                        <th>Case Title</th>
+                                        <th>Filing Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="recentCases">
+
+                                    <tr>
+                                        <td colspan="4"
+                                            class="empty-state">
+
+                                            <i class="bi bi-folder2-open"></i>
+
+                                            <p>
+                                                Case records will appear here.
+                                            </p>
+
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- UPCOMING HEARINGS -->
+                    <div class="content-card hearings-card">
+
+                        <div class="card-heading">
+
+                            <div>
+                                <h5>Upcoming Hearings</h5>
+                                <p>Scheduled court proceedings</p>
+                            </div>
+
+                            <i class="bi bi-calendar-week card-heading-icon"></i>
+
+                        </div>
+
+                        <div id="upcomingHearingsList"
+                             class="empty-hearings">
+
+                            <i class="bi bi-calendar2-check"></i>
+
+                            <p>
+                                Upcoming hearings will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- APPLICATION JAVASCRIPT -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

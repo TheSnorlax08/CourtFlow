@@ -1,0 +1,353 @@
+/* =================================
+   COURTFLOW - CASES MANAGEMENT
+================================= */
+
+.page-content {
+    padding: 28px 32px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.page-heading h2 {
+    font-size: 25px;
+    font-weight: 700;
+    color: #193d3a;
+    margin-bottom: 6px;
+}
+
+.page-heading p {
+    color: #71817e;
+    font-size: 14px;
+    margin: 0;
+}
+
+.page-heading .btn-primary {
+    background: #315b54;
+    border: 1px solid #315b54;
+    padding: 10px 17px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.page-heading .btn-primary:hover {
+    background: #244740;
+    border-color: #244740;
+}
+
+
+/* =================================
+   SUMMARY CARDS
+================================= */
+
+.summary-cards {
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: #ffffff;
+    border: 1px solid #e4ebe8;
+    border-radius: 9px;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 115px;
+    box-shadow: 0 2px 8px rgba(25, 61, 58, 0.03);
+}
+
+.summary-card span {
+    font-size: 13px;
+    color: #71817e;
+}
+
+.summary-card h3 {
+    font-size: 27px;
+    font-weight: 700;
+    color: #193d3a;
+    margin: 8px 0 0;
+}
+
+.summary-card > i {
+    font-size: 27px;
+    color: #b69a57;
+    background: #f7f3e9;
+    padding: 13px;
+    border-radius: 8px;
+}
+
+
+/* =================================
+   CASES CONTAINER
+================================= */
+
+.cases-card {
+    background: #ffffff;
+    border: 1px solid #e4ebe8;
+    border-radius: 9px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(25, 61, 58, 0.03);
+}
+
+.cases-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.cases-toolbar h5 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #193d3a;
+    margin-bottom: 5px;
+}
+
+.cases-toolbar p {
+    color: #84918e;
+    font-size: 13px;
+    margin: 0;
+}
+
+.cases-toolbar .btn {
+    font-size: 13px;
+    border-radius: 6px;
+    padding: 8px 13px;
+}
+
+
+/* =================================
+   SEARCH AND FILTERS
+================================= */
+
+.filter-toolbar {
+    display: flex;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+}
+
+.search-box i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #879590;
+}
+
+.search-box input {
+    width: 100%;
+    height: 42px;
+    padding: 9px 12px 9px 38px;
+    border: 1px solid #dfe7e3;
+    border-radius: 6px;
+    outline: none;
+    font-size: 13px;
+}
+
+.search-box input:focus,
+.filter-toolbar select:focus {
+    border-color: #668d80;
+    box-shadow: 0 0 0 3px rgba(49, 91, 84, 0.08);
+}
+
+.filter-toolbar select {
+    width: 190px;
+    height: 42px;
+    font-size: 13px;
+    border: 1px solid #dfe7e3;
+    border-radius: 6px;
+}
+
+
+/* =================================
+   CASES TABLE
+================================= */
+
+.cases-table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.cases-table thead th {
+    background: #f5f8f6;
+    color: #62746e;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 15px 13px;
+    border-bottom: 1px solid #e5ece8;
+    white-space: nowrap;
+}
+
+.cases-table tbody td {
+    padding: 16px 13px;
+    font-size: 13px;
+    color: #40534e;
+    border-bottom: 1px solid #edf1ef;
+}
+
+.cases-table tbody tr:hover {
+    background: #f8faf9;
+}
+
+.cases-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.case-number {
+    font-weight: 700;
+    color: #315b54;
+}
+
+.case-title {
+    font-weight: 600;
+    color: #263f39;
+}
+
+
+/* =================================
+   STATUS BADGES
+================================= */
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.status-draft {
+    background: #f0f1f2;
+    color: #687078;
+}
+
+.status-filed {
+    background: #e8f1ff;
+    color: #35639c;
+}
+
+.status-under_review {
+    background: #fff3d9;
+    color: #946c20;
+}
+
+.status-pending {
+    background: #fff0df;
+    color: #a26427;
+}
+
+.status-hearing_scheduled {
+    background: #e6f2f0;
+    color: #326e65;
+}
+
+.status-hearing_completed {
+    background: #e8eff7;
+    color: #486b91;
+}
+
+.status-on_hold {
+    background: #fce9e8;
+    color: #a34d49;
+}
+
+.status-disposed,
+.status-closed {
+    background: #e5f3e9;
+    color: #34734b;
+}
+
+.status-reopened {
+    background: #f4eafa;
+    color: #79518d;
+}
+
+
+/* =================================
+   ACTION BUTTONS
+================================= */
+
+.case-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.case-actions button {
+    width: 31px;
+    height: 31px;
+    border: 1px solid #e0e8e4;
+    background: #ffffff;
+    color: #54716a;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.case-actions button:hover {
+    background: #edf5f1;
+    border-color: #b9d0c6;
+}
+
+.cases-message {
+    font-size: 13px;
+    margin-top: 15px;
+    color: #71817e;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .page-content {
+        padding: 20px 15px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .summary-card {
+        padding: 17px;
+    }
+
+    .cases-card {
+        padding: 16px;
+    }
+
+    .cases-toolbar {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .filter-toolbar {
+        flex-direction: column;
+    }
+
+    .filter-toolbar select {
+        width: 100%;
+    }
+
+    .search-box input {
+        height: 43px;
+    }
+}

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register New Case | CourtFlow</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/register-case.css">
+</head>
+
+<body>
+
+<div class="registration-container">
+
+    <header class="registration-header">
+        <div>
+            <a href="index.html" class="back-link">
+                <i class="bi bi-arrow-left"></i> Back to Dashboard
+            </a>
+            <h2>Register New Case</h2>
+            <p>Enter the required information to create a new court case.</p>
+        </div>
+    </header>
+
+    <!-- Progress Steps -->
+    <div class="stepper">
+        <div class="step active" data-step="1">
+            <span>1</span>
+            <small>Case Details</small>
+        </div>
+
+        <div class="step" data-step="2">
+            <span>2</span>
+            <small>Parties</small>
+        </div>
+
+        <div class="step" data-step="3">
+            <span>3</span>
+            <small>Lawyers</small>
+        </div>
+
+        <div class="step" data-step="4">
+            <span>4</span>
+            <small>Judge & Hearing</small>
+        </div>
+
+        <div class="step" data-step="5">
+            <span>5</span>
+            <small>Review</small>
+        </div>
+    </div>
+
+    <form id="caseRegistrationForm">
+
+        <!-- STEP 1: CASE DETAILS -->
+        <section class="form-step active" data-step="1">
+            <div class="form-card">
+                <h5>Case Information</h5>
+                <p class="section-description">Enter the basic details of the case.</p>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Case Number *</label>
+                        <input type="text" class="form-control" id="caseNumber" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Case Title *</label>
+                        <input type="text" class="form-control" id="caseTitle" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Court *</label>
+                        <select class="form-select" id="courtId" required>
+                            <option value="">Select Court</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Case Type *</label>
+                        <select class="form-select" id="caseTypeId" required>
+                            <option value="">Select Case Type</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Filing Date *</label>
+                        <input type="date" class="form-control" id="filingDate" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Initial Status</label>
+                        <select class="form-select" id="caseStatus">
+                            <option value="filed">Filed</option>
+                            <option value="draft">Draft</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 2: PARTIES -->
+        <section class="form-step" data-step="2">
+            <div class="form-card">
+                <div class="section-heading">
+                    <div>
+                        <h5>Case Parties</h5>
+                        <p class="section-description">Add the petitioner, respondent, and other parties.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="addPartyButton">
+                        <i class="bi bi-plus-lg"></i> Add Party
+                    </button>
+                </div>
+
+                <div id="partiesContainer">
+
+                    <div class="party-card">
+                        <div class="party-card-header">
+                            <h6>Party 1</h6>
+                            <span>Petitioner</span>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Party Name *</label>
+                                <input type="text" class="form-control party-name" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Party Type *</label>
+                                <select class="form-select party-type" required>
+                                    <option value="individual">Individual</option>
+                                    <option value="organization">Organization</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Contact Number</label>
+                                <input type="tel" class="form-control party-contact">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Party Role *</label>
+                                <select class="form-select party-role" required>
+                                    <option value="petitioner">Petitioner</option>
+                                    <option value="respondent">Respondent</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Address</label>
+                                <textarea class="form-control party-address" rows="2"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 3: LAWYERS -->
+        <section class="form-step" data-step="3">
+            <div class="form-card">
+                <div class="section-heading">
+                    <div>
+                        <h5>Legal Representation</h5>
+                        <p class="section-description">Select lawyers representing the parties.</p>
+                    </div>
+
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="addLawyerButton">
+                        <i class="bi bi-plus-lg"></i> Add Lawyer
+                    </button>
+                </div>
+
+                <div id="lawyersContainer">
+                    <div class="row g-3 lawyer-row">
+                        <div class="col-md-6">
+                            <label class="form-label">Select Lawyer</label>
+                            <select class="form-select lawyer-id">
+                                <option value="">Select Lawyer</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Representation Role</label>
+                            <select class="form-select lawyer-role">
+                                <option value="petitioner">Petitioner's Lawyer</option>
+                                <option value="respondent">Respondent's Lawyer</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 4: JUDGE AND HEARING -->
+        <section class="form-step" data-step="4">
+            <div class="form-card">
+                <h5>Judge Assignment</h5>
+                <p class="section-description">Assign a judge to the newly registered case.</p>
+
+                <div class="row g-3">
+                    <div class="col-md-12">
+                        <label class="form-label">Select Judge *</label>
+                        <select class="form-select" id="judgeId" required>
+                            <option value="">Select Judge</option>
+                        </select>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <h5>First Hearing Details</h5>
+                <p class="section-description">Schedule the first hearing for this case.</p>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Courtroom *</label>
+                        <select class="form-select" id="courtroomId" required>
+                            <option value="">Select Courtroom</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Hearing Date & Time *</label>
+                        <input type="datetime-local" class="form-control" id="hearingDateTime" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Hearing Notes</label>
+                        <textarea class="form-control" id="hearingNotes" rows="3"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 5: REVIEW -->
+        <section class="form-step" data-step="5">
+            <div class="form-card">
+                <h5>Review Case Registration</h5>
+                <p class="section-description">Review the information before submitting.</p>
+
+                <div id="reviewContent">
+                    <!-- Review summary will be generated using JavaScript -->
+                </div>
+
+                <div class="alert alert-light border mt-4">
+                    <i class="bi bi-info-circle"></i>
+                    Please verify all information before registering the case.
+                </div>
+            </div>
+        </section>
+
+        <!-- FORM NAVIGATION -->
+        <div class="form-navigation">
+            <button type="button" class="btn btn-outline-secondary" id="previousButton">
+                <i class="bi bi-arrow-left"></i> Previous
+            </button>
+
+            <button type="button" class="btn btn-primary" id="nextButton">
+                Continue <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <button type="submit" class="btn btn-primary" id="submitButton" hidden>
+                <i class="bi bi-check-lg"></i> Register Case
+            </button>
+        </div>
+
+        <div id="registrationMessage" class="mt-3"></div>
+
+    </form>
+
+</div>
+
+<script src="js/register-case.js"></script>
+
+</body>
+</html>

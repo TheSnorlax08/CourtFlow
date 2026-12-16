@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | CourtFlow</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/users.css">
+</head>
+
+<body>
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="bi bi-bank"></i></div>
+            <div>
+                <h5>CourtFlow</h5>
+                <span>COURT MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <div class="profile-avatar">A</div>
+            <h6 id="userName">Administrator</h6>
+            <span>System Administrator</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="menu-label">WORKSPACE</p>
+            <a href="index.html" class="nav-link" data-page="dashboard">
+                <i class="bi bi-grid"></i><span>Dashboard</span>
+            </a>
+            <a href="cases.html" class="nav-link" data-page="cases">
+                <i class="bi bi-folder2-open"></i><span>All Cases</span>
+            </a>
+            <a href="register-case.html" class="nav-link" data-page="register-case">
+                <i class="bi bi-plus-square"></i><span>Register Case</span>
+            </a>
+            <a href="#" class="nav-link" data-page="hearings">
+                <i class="bi bi-calendar3"></i><span>Hearings</span>
+            </a>
+
+            <p class="menu-label">PEOPLE</p>
+            <a href="#" class="nav-link" data-page="judges">
+                <i class="bi bi-person-badge"></i><span>Judges</span>
+            </a>
+            <a href="#" class="nav-link" data-page="lawyers">
+                <i class="bi bi-briefcase"></i><span>Lawyers</span>
+            </a>
+            <a href="#" class="nav-link" data-page="parties">
+                <i class="bi bi-people"></i><span>Parties</span>
+            </a>
+            <a href="users.html" class="nav-link active" data-page="users">
+                <i class="bi bi-person-gear"></i><span>User Management</span>
+            </a>
+
+            <p class="menu-label">RECORDS</p>
+            <a href="#" class="nav-link" data-page="documents">
+                <i class="bi bi-file-earmark-text"></i><span>Documents</span>
+            </a>
+            <a href="#" class="nav-link" data-page="orders">
+                <i class="bi bi-journal-check"></i><span>Court Orders</span>
+            </a>
+            <a href="#" class="nav-link" data-page="reports">
+                <i class="bi bi-bar-chart"></i><span>Reports</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-link logout" id="logoutButton">
+                <i class="bi bi-box-arrow-left"></i><span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div>
+                    <h5>User Management</h5>
+                    <p>Create accounts and manage system access.</p>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="topbar-date">
+                    <i class="bi bi-calendar3"></i>
+                    <span id="currentDate"></span>
+                </div>
+                <div class="topbar-avatar">A</div>
+            </div>
+        </header>
+
+        <section class="users-content">
+
+            <div class="page-heading">
+                <div>
+                    <h3>User Management</h3>
+                    <p>Create system accounts and assign access roles.</p>
+                </div>
+            </div>
+
+            <div class="user-stats">
+                <div class="user-stat-card">
+                    <span>Total Users</span>
+                    <h2 id="totalUsers">—</h2>
+                </div>
+                <div class="user-stat-card">
+                    <span>Active Users</span>
+                    <h2 id="activeUsers">—</h2>
+                </div>
+                <div class="user-stat-card">
+                    <span>Inactive Users</span>
+                    <h2 id="inactiveUsers">—</h2>
+                </div>
+            </div>
+
+            <div class="content-card create-user-card">
+                <div class="card-heading">
+                    <div>
+                        <h5>Create New User</h5>
+                        <p>Enter account details and select an access role.</p>
+                    </div>
+                    <i class="bi bi-person-plus card-heading-icon"></i>
+                </div>
+
+                <form id="createUserForm">
+                    <div class="user-form-grid">
+
+                        <div>
+                            <label for="fullName" class="form-label">Full Name</label>
+                            <input type="text" id="fullName" class="form-control"
+                                placeholder="Enter full name" required minlength="2">
+                        </div>
+
+                        <div>
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-control"
+                                placeholder="Enter email address" required>
+                        </div>
+
+                        <div>
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" id="password" class="form-control"
+                                placeholder="Minimum 8 characters" required minlength="8">
+                        </div>
+
+                        <div>
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control"
+                                placeholder="Optional" maxlength="15">
+                        </div>
+
+                        <div>
+                            <label for="role" class="form-label">Assign Role</label>
+                            <select id="role" class="form-select" required>
+                                <option value="">Select Role</option>
+                                <option value="admin">Administrator</option>
+                                <option value="clerk">Clerk</option>
+                                <option value="judge">Judge</option>
+                                <option value="lawyer">Lawyer</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="btn btn-outline-secondary">
+                            Clear
+                        </button>
+                        <button type="submit" class="primary-button" id="createUserButton">
+                            <i class="bi bi-person-plus"></i> Create User
+                        </button>
+                    </div>
+
+                    <div id="formMessage" role="status"></div>
+                </form>
+            </div>
+
+            <div class="content-card registered-users-card">
+                <div class="card-heading">
+                    <div>
+                        <h5>Registered Users</h5>
+                        <p>Accounts currently registered in CourtFlow.</p>
+                    </div>
+                    <button class="btn btn-outline-secondary btn-sm" id="refreshUsers">
+                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Account Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <tr>
+                                <td colspan="5" class="text-center">Loading users...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/users.js"></script>
+</body>
+</html>

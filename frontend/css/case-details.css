@@ -1,0 +1,242 @@
+/* =================================
+   COURTFLOW - CASE DETAILS
+================================= */
+
+.page-content {
+    padding: 28px 32px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+/* Breadcrumb */
+
+.case-breadcrumb {
+    margin-bottom: 22px;
+}
+
+.case-breadcrumb a {
+    color: #55736b;
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.case-breadcrumb a:hover {
+    color: #315b54;
+}
+
+/* Case Header */
+
+.case-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: #ffffff;
+    border: 1px solid #e4ebe8;
+    border-radius: 9px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.case-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #b69a57;
+}
+
+.case-details-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #193d3a;
+    margin: 8px 0;
+}
+
+.case-details-header p {
+    color: #71817e;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Information Cards */
+
+.details-card {
+    background: #ffffff;
+    border: 1px solid #e4ebe8;
+    border-radius: 9px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(25, 61, 58, 0.03);
+}
+
+.details-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-bottom: 17px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #edf1ef;
+}
+
+.details-card-heading i {
+    font-size: 19px;
+    color: #b69a57;
+}
+
+.details-card-heading h5 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #193d3a;
+    margin: 0;
+}
+
+/* Information Fields */
+
+#caseInformation span {
+    display: block;
+    font-size: 12px;
+    color: #879590;
+    margin-bottom: 7px;
+}
+
+#caseInformation strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #354b45;
+    overflow-wrap: anywhere;
+}
+
+/* Status Badge */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-draft {
+    background: #f0f1f2;
+    color: #687078;
+}
+
+.status-filed {
+    background: #e8f1ff;
+    color: #35639c;
+}
+
+.status-pending {
+    background: #fff0df;
+    color: #a26427;
+}
+
+.status-under_review {
+    background: #fff3d9;
+    color: #946c20;
+}
+
+.status-hearing_scheduled {
+    background: #e6f2f0;
+    color: #326e65;
+}
+
+.status-hearing_completed {
+    background: #e8eff7;
+    color: #486b91;
+}
+
+.status-on_hold {
+    background: #fce9e8;
+    color: #a34d49;
+}
+
+.status-disposed,
+.status-closed {
+    background: #e5f3e9;
+    color: #34734b;
+}
+
+.status-reopened {
+    background: #f4eafa;
+    color: #79518d;
+}
+
+/* Data Tables */
+
+.details-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.details-table th {
+    background: #f5f8f6;
+    color: #71817e;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 13px;
+    text-align: left;
+}
+
+.details-table td {
+    padding: 14px 13px;
+    font-size: 13px;
+    color: #40534e;
+    border-bottom: 1px solid #edf1ef;
+}
+
+.details-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Loading and Empty States */
+
+.loading-text,
+.empty-details {
+    color: #879590;
+    font-size: 13px;
+    padding: 15px 0;
+    margin: 0;
+}
+
+.empty-details {
+    text-align: center;
+    padding: 28px 10px;
+    background: #f8faf9;
+    border-radius: 6px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .page-content {
+        padding: 20px 15px;
+    }
+
+    .case-details-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 19px;
+    }
+
+    .case-details-header h2 {
+        font-size: 20px;
+    }
+
+    .details-card {
+        padding: 17px;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .details-table {
+        min-width: 550px;
+    }
+}

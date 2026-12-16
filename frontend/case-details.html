@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Case Details | CourtFlow</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/case-details.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="bi bi-bank"></i>
+            </div>
+            <span>CourtFlow</span>
+        </div>
+
+        <div class="sidebar-section">
+            <small>MAIN MENU</small>
+
+            <a href="index.html" class="sidebar-link">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="cases.html" class="sidebar-link active" data-page="cases">
+                <i class="bi bi-folder2-open"></i>
+                <span>All Cases</span>
+            </a>
+
+            <a href="register-case.html" class="sidebar-link" data-page="register-case">
+                <i class="bi bi-plus-square"></i>
+                <span>Register Case</span>
+            </a>
+
+            <a href="hearings.html" class="sidebar-link">
+                <i class="bi bi-calendar-event"></i>
+                <span>Hearings</span>
+            </a>
+
+            <a href="judges.html" class="sidebar-link">
+                <i class="bi bi-person-badge"></i>
+                <span>Judges</span>
+            </a>
+
+            <a href="lawyers.html" class="sidebar-link">
+                <i class="bi bi-briefcase"></i>
+                <span>Lawyers</span>
+            </a>
+
+            <a href="parties.html" class="sidebar-link">
+                <i class="bi bi-people"></i>
+                <span>Parties</span>
+            </a>
+
+            <a href="documents.html" class="sidebar-link">
+                <i class="bi bi-file-earmark-text"></i>
+                <span>Documents</span>
+            </a>
+
+            <a href="orders.html" class="sidebar-link">
+                <i class="bi bi-file-earmark-check"></i>
+                <span>Court Orders</span>
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <button class="sidebar-link logout-button" id="logoutButton">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h6 id="welcomeUser">Court Administration</h6>
+                <small id="currentDate"></small>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="bi bi-person"></i>
+                </div>
+                <span id="userName">User</span>
+            </div>
+        </header>
+
+
+        <section class="page-content">
+
+            <!-- Breadcrumb -->
+            <div class="case-breadcrumb">
+                <a href="cases.html">
+                    <i class="bi bi-arrow-left"></i>
+                    Back to All Cases
+                </a>
+            </div>
+
+
+            <!-- Case Header -->
+            <div class="case-details-header">
+
+                <div>
+                    <span class="case-label">CASE DETAILS</span>
+                    <h2 id="caseTitle">Loading case...</h2>
+                    <p id="caseNumber">Case Number: —</p>
+
+                    <button class="btn btn-primary" id="editCaseButton">
+                        <i class="bi bi-pencil-square"></i> Edit Case
+                    </button>
+
+                </div>
+
+                <div id="caseStatus"></div>
+
+            </div>
+
+
+            <!-- Case Information -->
+            <div class="details-card">
+
+                <div class="details-card-heading">
+                    <i class="bi bi-info-circle"></i>
+                    <h5>Case Information</h5>
+                </div>
+
+                <div class="row g-4" id="caseInformation">
+
+                    <div class="col-md-4">
+                        <span>Case Number</span>
+                        <strong id="infoCaseNumber">—</strong>
+                    </div>
+
+                    <div class="col-md-4">
+                        <span>Filing Date</span>
+                        <strong id="infoFilingDate">—</strong>
+                    </div>
+
+                    <div class="col-md-4">
+                        <span>Case Status</span>
+                        <strong id="infoStatus">—</strong>
+                    </div>
+
+                    <div class="col-md-4">
+                        <span>Court</span>
+                        <strong id="infoCourt">—</strong>
+                    </div>
+
+                    <div class="col-md-4">
+                        <span>Case Type</span>
+                        <strong id="infoCaseType">—</strong>
+                    </div>
+
+                    <div class="col-md-4">
+                        <span>Filed By</span>
+                        <strong id="infoFiledBy">—</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Parties -->
+            <div class="details-card">
+
+                <div class="details-card-heading">
+                    <i class="bi bi-people"></i>
+                    <h5>Case Parties</h5>
+                </div>
+
+                <div id="partiesContainer">
+                    <p class="loading-text">Loading parties...</p>
+                </div>
+
+            </div>
+
+
+            <!-- Lawyers -->
+            <div class="details-card">
+
+                <div class="details-card-heading">
+                    <i class="bi bi-briefcase"></i>
+                    <h5>Legal Representatives</h5>
+                </div>
+                <button class="btn btn-outline-primary btn-sm" id="reassignLawyerButton">
+                    <i class="bi bi-arrow-repeat"></i> Reassign Lawyer
+                </button>
+
+                <div id="lawyersContainer">
+                    <p class="loading-text">Loading lawyers...</p>
+                </div>
+
+            </div>
+
+
+            <!-- Judge Assignment -->
+            <div class="details-card">
+
+                <div class="details-card-heading">
+                    <i class="bi bi-person-badge"></i>
+                    <h5>Judicial Assignment</h5>
+                </div>
+
+                <div id="judgeContainer">
+                    <p class="loading-text">Loading judicial assignment...</p>
+                </div>
+
+            </div>
+
+
+            <!-- Hearings -->
+            <div class="details-card">
+
+                <div class="details-card-heading">
+                    <i class="bi bi-calendar-event"></i>
+                    <h5>Hearing Information</h5>
+                </div>
+
+                <div id="hearingsContainer">
+                    <p class="loading-text">Loading hearings...</p>
+                </div>
+
+            </div>
+
+
+            <!-- Documents -->
+            <div class="details-card">
+
+                <div class="details-card-heading">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <h5>Case Documents</h5>
+                </div>
+
+                <div id="documentsContainer">
+                    <p class="loading-text">Loading documents...</p>
+                </div>
+
+            </div>
+
+
+            <!-- Court Orders -->
+            <div class="details-card">
+
+                <div class="details-card-heading">
+                    <i class="bi bi-file-earmark-check"></i>
+                    <h5>Court Orders</h5>
+                </div>
+
+                <div id="ordersContainer">
+                    <p class="loading-text">Loading court orders...</p>
+                </div>
+
+            </div>
+
+
+            <!-- Status History -->
+            <div class="details-card">
+
+                <div class="details-card-heading">
+                    <i class="bi bi-clock-history"></i>
+                    <h5>Case Status History</h5>
+                </div>
+
+                <div id="historyContainer">
+                    <p class="loading-text">Loading case history...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+<!-- Edit Case Modal -->
+<div class="modal fade" id="editCaseModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Case Details</h5>
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="editCaseForm">
+
+                    <div class="mb-3">
+                        <label class="form-label">Case Number</label>
+                        <input type="text" class="form-control"
+                            id="editCaseNumber" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Case Title</label>
+                        <input type="text" class="form-control"
+                            id="editCaseTitle" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Filing Date</label>
+                        <input type="date" class="form-control"
+                            id="editFilingDate" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Court</label>
+                        <select class="form-select"
+                            id="editCourt" required></select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Case Type</label>
+                        <select class="form-select"
+                            id="editCaseType" required></select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Case Status</label>
+                        <select class="form-select"
+                            id="editCaseStatus" required>
+                            <option value="draft">Draft</option>
+                            <option value="filed">Filed</option>
+                            <option value="under_review">Under Review</option>
+                            <option value="pending">Pending</option>
+                            <option value="hearing_scheduled">Hearing Scheduled</option>
+                            <option value="hearing_completed">Hearing Completed</option>
+                            <option value="on_hold">On Hold</option>
+                            <option value="disposed">Disposed</option>
+                            <option value="closed">Closed</option>
+                            <option value="reopened">Reopened</option>
+                        </select>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary"
+                    data-bs-dismiss="modal">Cancel</button>
+
+                <button type="submit" form="editCaseForm"
+                    class="btn btn-primary">Save Changes</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Reassign Lawyer Modal -->
+<div class="modal fade" id="reassignLawyerModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Reassign Lawyer</h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="reassignLawyerForm">
+
+                    <div class="mb-3">
+                        <label class="form-label">Select New Lawyer</label>
+                        <select class="form-select"
+                                id="newLawyerId" required>
+                            <option value="">Select Lawyer</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Representation Role</label>
+                        <select class="form-select"
+                                id="lawyerRepresentationRole" required>
+                            <option value="">Select Role</option>
+                            <option value="Petitioner">Petitioner</option>
+                            <option value="Respondent">Respondent</option>
+                        </select>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary"
+                        data-bs-dismiss="modal">Cancel</button>
+
+                <button type="submit" form="reassignLawyerForm"
+                        class="btn btn-primary">Reassign Lawyer</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/app.js"></script>
+<script src="js/case-details.js"></script>
+
+</body>
+</html>

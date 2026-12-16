@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics | CourtFlow</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/reports.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h4>CourtFlow</h4>
+            <small>Judicial Management</small>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-heading">WORKSPACE</div>
+
+            <a href="index.html" class="nav-link">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="cases.html" class="nav-link">
+                <i class="bi bi-folder2-open"></i>
+                <span>All Cases</span>
+            </a>
+
+            <a href="register-case.html" class="nav-link">
+                <i class="bi bi-file-earmark-plus"></i>
+                <span>Register Case</span>
+            </a>
+
+            <div class="nav-heading">PEOPLE</div>
+
+            <a href="judges.html" class="nav-link">
+                <i class="bi bi-person-badge"></i>
+                <span>Judges</span>
+            </a>
+
+            <a href="lawyers.html" class="nav-link">
+                <i class="bi bi-briefcase"></i>
+                <span>Lawyers</span>
+            </a>
+
+            <a href="parties.html" class="nav-link">
+                <i class="bi bi-people"></i>
+                <span>Parties</span>
+            </a>
+
+            <a href="users.html" class="nav-link">
+                <i class="bi bi-person-gear"></i>
+                <span>User Management</span>
+            </a>
+
+            <div class="nav-heading">RECORDS</div>
+
+            <a href="hearings.html" class="nav-link">
+                <i class="bi bi-calendar-event"></i>
+                <span>Hearings</span>
+            </a>
+
+            <a href="documents.html" class="nav-link">
+                <i class="bi bi-file-earmark-text"></i>
+                <span>Documents</span>
+            </a>
+
+            <a href="court-orders.html" class="nav-link">
+                <i class="bi bi-journal-text"></i>
+                <span>Court Orders</span>
+            </a>
+
+            <a href="reports.html" class="nav-link active" data-page="reports">
+                <i class="bi bi-bar-chart-line"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="#" class="nav-link" id="logoutBtn">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="reports-header">
+            <div>
+                <h2>Reports & Analytics</h2>
+                <p>Monitor court performance and analyze judicial activities.</p>
+            </div>
+
+            <button class="btn btn-primary-custom" id="refreshReports">
+                <i class="bi bi-arrow-clockwise"></i> Refresh Reports
+            </button>
+        </header>
+
+
+        <!-- Date Filters -->
+
+        <section class="report-filter-panel">
+
+            <div>
+                <label>Start Date</label>
+                <input type="date" id="startDate" class="form-control">
+            </div>
+
+            <div>
+                <label>End Date</label>
+                <input type="date" id="endDate" class="form-control">
+            </div>
+
+            <button class="btn btn-primary-custom" id="applyFilters">
+                Apply Filters
+            </button>
+
+            <button class="btn btn-outline-secondary" id="clearFilters">
+                Clear
+            </button>
+
+            <button class="btn btn-outline-secondary" id="exportCSV">
+                <i class="bi bi-download"></i> Export CSV
+            </button>
+
+        </section>
+
+
+        <!-- Summary Cards -->
+
+        <section class="report-stats">
+
+            <div class="report-card">
+                <div class="report-card-icon">
+                    <i class="bi bi-folder2-open"></i>
+                </div>
+                <div>
+                    <p>Total Cases</p>
+                    <h3 id="totalCases">0</h3>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-card-icon">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+                <div>
+                    <p>Pending Cases</p>
+                    <h3 id="pendingCases">0</h3>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-card-icon">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <div>
+                    <p>Disposed Cases</p>
+                    <h3 id="disposedCases">0</h3>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-card-icon">
+                    <i class="bi bi-calendar-event"></i>
+                </div>
+                <div>
+                    <p>Total Hearings</p>
+                    <h3 id="totalHearings">0</h3>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Charts -->
+
+        <section class="reports-grid">
+
+            <div class="report-panel">
+                <div class="panel-heading">
+                    <h4>Case Status Distribution</h4>
+                    <span>Case overview</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="caseStatusChart"></canvas>
+                </div>
+            </div>
+
+            <div class="report-panel">
+                <div class="panel-heading">
+                    <h4>Case Type Analysis</h4>
+                    <span>Category distribution</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="caseTypeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="report-panel full-width">
+                <div class="panel-heading">
+                    <h4>Monthly Case Filing Trends</h4>
+                    <span>Historical filing activity</span>
+                </div>
+                <div class="chart-container trend-chart">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="report-panel">
+                <div class="panel-heading">
+                    <h4>Hearing Status</h4>
+                    <span>Hearing distribution</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="hearingChart"></canvas>
+                </div>
+            </div>
+
+            <div class="report-panel">
+                <div class="panel-heading">
+                    <h4>Court Performance</h4>
+                    <span>Case disposal comparison</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="courtChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Judge Workload -->
+
+        <section class="report-panel workload-panel">
+
+            <div class="panel-heading">
+                <h4>Judge Workload Analysis</h4>
+                <span>Assigned cases and hearings</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table workload-table">
+
+                    <thead>
+                        <tr>
+                            <th>Judge</th>
+                            <th>Designation</th>
+                            <th>Assigned Cases</th>
+                            <th>Total Hearings</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="judgeWorkloadBody">
+                        <tr>
+                            <td colspan="4" class="text-center">
+                                Loading...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <div id="reportError" class="alert alert-danger d-none mt-3"></div>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="js/app.js"></script>
+<script src="js/reports.js"></script>
+
+</body>
+</html>

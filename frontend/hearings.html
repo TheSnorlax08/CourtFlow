@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hearing Management | CourtFlow</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hearings.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h4>CourtFlow</h4>
+            <small>Judicial Management</small>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-heading">WORKSPACE</div>
+
+            <a href="index.html" class="nav-link">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="cases.html" class="nav-link">
+                <i class="bi bi-folder2-open"></i>
+                <span>All Cases</span>
+            </a>
+
+            <a href="register-case.html" class="nav-link">
+                <i class="bi bi-file-earmark-plus"></i>
+                <span>Register Case</span>
+            </a>
+
+            <div class="nav-heading">PEOPLE</div>
+
+            <a href="judges.html" class="nav-link">
+                <i class="bi bi-person-badge"></i>
+                <span>Judges</span>
+            </a>
+
+            <a href="lawyers.html" class="nav-link">
+                <i class="bi bi-briefcase"></i>
+                <span>Lawyers</span>
+            </a>
+
+            <a href="parties.html" class="nav-link">
+                <i class="bi bi-people"></i>
+                <span>Parties</span>
+            </a>
+
+            <a href="users.html" class="nav-link">
+                <i class="bi bi-person-gear"></i>
+                <span>User Management</span>
+            </a>
+
+            <div class="nav-heading">RECORDS</div>
+
+            <a href="hearings.html" class="nav-link active">
+                <i class="bi bi-calendar-event"></i>
+                <span>Hearings</span>
+            </a>
+
+            <a href="documents.html" class="nav-link">
+                <i class="bi bi-file-earmark-text"></i>
+                <span>Documents</span>
+            </a>
+
+            <a href="court-orders.html" class="nav-link">
+                <i class="bi bi-journal-text"></i>
+                <span>Court Orders</span>
+            </a>
+
+            <a href="#" class="nav-link" id="logoutBtn">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="hearing-header">
+            <div>
+                <h2>Hearing Management</h2>
+                <p>Schedule, monitor and manage court hearings.</p>
+            </div>
+
+            <button class="btn btn-primary-custom" id="openScheduleBtn">
+                <i class="bi bi-plus-lg"></i>
+                Schedule Hearing
+            </button>
+        </header>
+
+        <!-- Statistics -->
+
+        <section class="hearing-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-calendar3"></i>
+                </div>
+                <div>
+                    <p>Total Hearings</p>
+                    <h3 id="totalHearings">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+                <div>
+                    <p>Upcoming</p>
+                    <h3 id="upcomingHearings">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <div>
+                    <p>Completed</p>
+                    <h3 id="completedHearings">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+                <div>
+                    <p>Adjourned</p>
+                    <h3 id="adjournedHearings">0</h3>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Hearing Register -->
+
+        <section class="hearing-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h4>Hearings Register</h4>
+                    <p>Manage all scheduled and previous hearings.</p>
+                </div>
+
+                <button class="btn btn-outline-secondary btn-sm" id="refreshBtn">
+                    <i class="bi bi-arrow-clockwise"></i>
+                    Refresh
+                </button>
+            </div>
+
+            <div class="hearing-filters">
+
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="searchInput"
+                           placeholder="Search by case number or title">
+                </div>
+
+                <select id="statusFilter" class="form-select">
+                    <option value="">All Statuses</option>
+                    <option value="scheduled">Scheduled</option>
+                    <option value="completed">Completed</option>
+                    <option value="adjourned">Adjourned</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+
+                <input type="date" id="dateFilter" class="form-control">
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table hearing-table">
+
+                    <thead>
+                        <tr>
+                            <th>Hearing ID</th>
+                            <th>Case</th>
+                            <th>Date & Time</th>
+                            <th>Judge ID</th>
+                            <th>Courtroom</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="hearingsTableBody">
+                        <tr>
+                            <td colspan="7" class="text-center">
+                                Loading hearings...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div id="emptyState" class="empty-state d-none">
+                <i class="bi bi-calendar-x"></i>
+                <h5>No hearings found</h5>
+                <p>Try changing your search or filters.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Schedule Hearing Modal -->
+
+<div class="modal fade" id="scheduleModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title">Schedule New Hearing</h5>
+                    <p>Enter the hearing details below.</p>
+                </div>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <form id="scheduleForm">
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Case</label>
+                        <select class="form-select" id="caseSelect" required>
+                            <option value="">Loading cases...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Judge</label>
+                        <select class="form-select" id="judgeSelect" required>
+                            <option value="">Loading judges...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Courtroom</label>
+                        <select class="form-select" id="courtroomSelect" required>
+                            <option value="">Loading courtrooms...</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Hearing Date & Time</label>
+                        <input type="datetime-local"
+                               class="form-control"
+                               id="hearingDateTime"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Hearing Notes</label>
+                        <textarea class="form-control"
+                                  id="hearingNotes"
+                                  rows="3"
+                                  placeholder="Enter additional details"></textarea>
+                    </div>
+
+                    <div id="scheduleError" class="alert alert-danger d-none"></div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="btn btn-primary-custom"
+                            id="scheduleSubmitBtn">
+                        Schedule Hearing
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Hearing Details Modal -->
+
+<div class="modal fade" id="detailsModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Hearing Details</h5>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body" id="hearingDetails">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/hearings.js"></script>
+
+</body>
+</html>

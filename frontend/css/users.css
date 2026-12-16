@@ -1,0 +1,112 @@
+.users-content {
+    padding: 32px 35px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.user-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.user-stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 9px;
+}
+
+.user-stat-card span {
+    color: #71817d;
+    font-size: 13px;
+}
+
+.user-stat-card h2 {
+    font-size: 28px;
+    margin-top: 12px;
+}
+
+.create-user-card,
+.registered-users-card {
+    margin-bottom: 22px;
+}
+
+.user-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-label {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--sidebar);
+    box-shadow: 0 0 0 3px rgba(56, 83, 79, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.form-actions .primary-button {
+    border-radius: 5px;
+}
+
+#formMessage {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.role-badge,
+.status-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.role-badge {
+    background: #edf3f1;
+    color: #38534f;
+}
+
+.status-active {
+    background: #e5f3e9;
+    color: #287442;
+}
+
+.status-inactive {
+    background: #f9e9e6;
+    color: #a34335;
+}
+
+@media (max-width: 768px) {
+    .users-content {
+        padding: 25px 17px;
+    }
+
+    .user-form-grid,
+    .user-stats {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,374 @@
+.hearing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.hearing-header h2 {
+    font-size: 25px;
+    font-weight: 650;
+    color: #263d39;
+    margin-bottom: 6px;
+}
+
+.hearing-header p,
+.panel-header p {
+    color: #788984;
+    font-size: 14px;
+    margin: 0;
+}
+
+.btn-primary-custom {
+    background: #38534f;
+    color: white;
+    border: 1px solid #38534f;
+    border-radius: 5px;
+    padding: 10px 16px;
+    font-size: 14px;
+}
+
+.btn-primary-custom:hover {
+    background: #29413d;
+    color: white;
+}
+
+.hearing-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #e4ece9;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 7px;
+    background: #edf4f1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #38534f;
+    font-size: 20px;
+}
+
+.stat-card p {
+    color: #7b8985;
+    font-size: 13px;
+    margin: 0 0 5px;
+}
+
+.stat-card h3 {
+    font-size: 23px;
+    font-weight: 650;
+    color: #263d39;
+    margin: 0;
+}
+
+.hearing-panel {
+    background: white;
+    border: 1px solid #e4ece9;
+    border-radius: 8px;
+    padding: 22px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.panel-header h4 {
+    font-size: 17px;
+    font-weight: 650;
+    color: #304641;
+    margin-bottom: 5px;
+}
+
+.hearing-filters {
+    display: grid;
+    grid-template-columns: 1fr 180px 170px;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 11px;
+    color: #81918c;
+}
+
+.search-box input {
+    padding-left: 36px;
+}
+
+.hearing-filters input,
+.hearing-filters select,
+.modal-content .form-control,
+.modal-content .form-select {
+    min-height: 40px;
+    border: 1px solid #dce6e2;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.hearing-table {
+    font-size: 13px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.hearing-table thead th {
+    background: #f3f7f5;
+    color: #63746e;
+    font-weight: 600;
+    padding: 14px;
+    border-bottom: 1px solid #e2ebe7;
+}
+
+.hearing-table tbody td {
+    padding: 15px 14px;
+    color: #445751;
+    border-bottom: 1px solid #edf1ef;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-scheduled {
+    background: #edf3f8;
+    color: #456b8b;
+}
+
+.status-completed {
+    background: #e7f4eb;
+    color: #35734a;
+}
+
+.status-adjourned {
+    background: #fff3dc;
+    color: #9b7023;
+}
+
+.status-cancelled {
+    background: #f9e9e7;
+    color: #a54f45;
+}
+
+.action-btn {
+    background: transparent;
+    border: 1px solid #dce6e2;
+    color: #536c65;
+    border-radius: 4px;
+    padding: 5px 9px;
+    font-size: 12px;
+    margin-right: 4px;
+}
+
+.action-btn:hover {
+    background: #edf4f1;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 45px 15px;
+    color: #82918b;
+}
+
+.empty-state i {
+    font-size: 34px;
+}
+
+.empty-state h5 {
+    color: #40564f;
+    margin-top: 12px;
+}
+
+.modal-content {
+    border: none;
+    border-radius: 8px;
+}
+
+.modal-header {
+    padding: 20px 22px;
+    border-bottom: 1px solid #edf1ef;
+}
+
+.modal-header .modal-title {
+    font-size: 18px;
+    font-weight: 650;
+    color: #304641;
+}
+
+.modal-header p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: #87948f;
+}
+
+.modal-body {
+    padding: 22px;
+}
+
+.modal-footer {
+    padding: 15px 22px;
+    border-top: 1px solid #edf1ef;
+}
+
+.modal-content .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #53665f;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf1ef;
+    font-size: 13px;
+}
+
+.detail-row span:first-child {
+    color: #83918b;
+}
+
+.detail-row span:last-child {
+    color: #344b43;
+    font-weight: 600;
+    text-align: right;
+}
+
+@media (max-width: 1000px) {
+    .hearing-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .hearing-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hearing-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hearing-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .hearing-panel {
+        padding: 14px;
+    }
+}
+/* Hearing page layout correction */
+
+.dashboard-layout {
+    display: flex !important;
+    min-height: 100vh;
+    width: 100%;
+    align-items: stretch;
+}
+
+.sidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 250px !important;
+    min-width: 250px;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.main-content {
+    margin-left: 250px !important;
+    width: calc(100% - 250px) !important;
+    min-width: 0;
+    padding: 30px !important;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.hearing-header {
+    margin-top: 0 !important;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px !important;
+        min-width: 70px;
+    }
+
+    .main-content {
+        margin-left: 70px !important;
+        width: calc(100% - 70px) !important;
+        padding: 15px !important;
+    }
+}
+/* Sidebar alignment correction */
+
+.sidebar {
+    width: 250px !important;
+    min-width: 250px;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px 20px;
+    box-sizing: border-box;
+}
+
+.sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: 30px;
+}
+
+.sidebar-brand h4 {
+    margin: 0;
+    white-space: nowrap;
+    font-size: 25px;
+}
+
+.sidebar-brand small {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.sidebar-nav {
+    width: 100%;
+}
+
+.sidebar-nav .nav-link {
+    width: 100%;
+    box-sizing: border-box;
+}
